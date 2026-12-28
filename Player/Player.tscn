@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://bek7ajvwkp0q0"]
+
+[ext_resource type="Texture2D" uid="uid://ceyu1fkggidk6" path="res://Player/CreatureIdle.png" id="1_3qydi"]
+[ext_resource type="Script" uid="uid://2eq12hyfnjko" path="res://Player/Player.gd" id="1_q3lat"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_q3lat"]
+radius = 16.0
+
+[node name="RigidBody2D" type="CharacterBody2D" unique_id=1612797594 node_paths=PackedStringArray("stagePositions", "boostPositions")]
+script = ExtResource("1_q3lat")
+stagePositions = [NodePath("Stages/Point1"), NodePath("Stages/Point2"), NodePath("Stages/Point3"), NodePath("Stages/Point4")]
+boostPositions = [NodePath("Boosts/Point1"), NodePath("Boosts/Point2")]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1821653291]
+position = Vector2(1, 10)
+scale = Vector2(0.453125, 0.453125)
+texture = ExtResource("1_3qydi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=18135565]
+shape = SubResource("CircleShape2D_q3lat")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1556375187]
+
+[node name="Stages" type="Node2D" parent="." unique_id=1203247221]
+rotation = 0.7853982
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="Point1" type="Node2D" parent="Stages" unique_id=1921643459]
+position = Vector2(-16, 0)
+rotation = 0.7853982
+
+[node name="Point2" type="Node2D" parent="Stages" unique_id=1840974098]
+position = Vector2(16, 0)
+rotation = 0.7853982
+
+[node name="Point3" type="Node2D" parent="Stages" unique_id=17345587]
+position = Vector2(0, 16)
+rotation = 0.7853982
+
+[node name="Point4" type="Node2D" parent="Stages" unique_id=750120071]
+position = Vector2(0, -16)
+rotation = 0.7853982
+
+[node name="Boosts" type="Node2D" parent="." unique_id=1607843444]
+
+[node name="Point1" type="Node2D" parent="Boosts" unique_id=43031356]
+position = Vector2(-16, 0)
+
+[node name="Point2" type="Node2D" parent="Boosts" unique_id=1019832396]
+position = Vector2(16, 0)
+
+[node name="Ship" type="Node2D" parent="." unique_id=307747339]
+
+[node name="Point" type="Node2D" parent="Ship" unique_id=1852007692]

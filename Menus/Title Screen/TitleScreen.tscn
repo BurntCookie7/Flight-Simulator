@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://bjjcuachcu6tp"]
+
+[ext_resource type="FontFile" uid="uid://diao0bfl05nb2" path="res://Fonts/dnk.ttf" id="1_en3m5"]
+[ext_resource type="Script" uid="uid://tgmjai658m0k" path="res://Menus/Title Screen/TitleScreenHandler.gd" id="1_sbmo5"]
+
+[sub_resource type="Gradient" id="Gradient_jjjxf"]
+colors = PackedColorArray(0, 0.5999999, 1, 1, 0.8416958, 0.8986754, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_7geps"]
+gradient = SubResource("Gradient_jjjxf")
+fill_from = Vector2(1, 0)
+fill_to = Vector2(1, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_a3g53"]
+texture = SubResource("GradientTexture2D_7geps")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0yygm"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[node name="Node2D" type="Node2D" unique_id=1397920611]
+script = ExtResource("1_sbmo5")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=28986742]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=1442736909]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Control" unique_id=796964393]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_a3g53")
+
+[node name="Title" type="Label" parent="CanvasLayer/Control/Panel" unique_id=545190130]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -397.0
+offset_top = 30.0
+offset_right = 397.0
+offset_bottom = 142.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.1428582, 0.14285824, 0.1428582, 1)
+theme_override_fonts/font = ExtResource("1_en3m5")
+theme_override_font_sizes/font_size = 132
+text = "Flight Simulator"
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/Panel/Title" unique_id=1925305086]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -401.0
+offset_top = -6.0
+offset_right = 393.0
+offset_bottom = 106.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("1_en3m5")
+theme_override_font_sizes/font_size = 132
+text = "Flight Simulator"
+
+[node name="Play" type="Button" parent="CanvasLayer/Control/Panel" unique_id=1178097815]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -162.0
+offset_top = -117.0
+offset_right = 162.0
+offset_bottom = 58.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.51040006, 0.88, 0.52272, 1)
+theme_override_colors/font_focus_color = Color(0.50980395, 0.8784314, 0.52156866, 1)
+theme_override_colors/font_pressed_color = Color(0.50980395, 0.8784314, 0.52156866, 1)
+theme_override_colors/font_hover_color = Color(0.50980395, 0.8784314, 0.52156866, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.50980395, 0.8784314, 0.52156866, 1)
+theme_override_constants/outline_size = 15
+theme_override_fonts/font = ExtResource("1_en3m5")
+theme_override_font_sizes/font_size = 150
+theme_override_styles/normal = SubResource("StyleBoxFlat_0yygm")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_0yygm")
+theme_override_styles/hover = SubResource("StyleBoxFlat_0yygm")
+text = "Play"
+
+[connection signal="mouse_entered" from="CanvasLayer/Control/Panel/Play" to="." method="_on_play_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/Control/Panel/Play" to="." method="_on_play_mouse_exited"]
+[connection signal="pressed" from="CanvasLayer/Control/Panel/Play" to="." method="_on_play_pressed"]

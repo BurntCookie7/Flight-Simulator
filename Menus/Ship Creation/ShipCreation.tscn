@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://y85nelnwtia5"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mtnvo"]
+bg_color = Color(0.13319641, 0.13319641, 0.13319635, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j3ijq"]
+bg_color = Color(0.11099999, 0.74, 0, 1)
+border_width_left = 15
+border_width_top = 15
+border_width_right = 15
+border_width_bottom = 15
+border_color = Color(0.13913131, 0.3246057, 2.4065375e-07, 1)
+corner_radius_top_left = 25
+
+[node name="Node2D" type="Node2D" unique_id=134186576]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=859114138]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=813875237]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Control" unique_id=1535812912]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_mtnvo")
+
+[node name="Button" type="Button" parent="CanvasLayer/Control/Panel" unique_id=1475229862]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -407.0
+offset_top = -177.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 107
+theme_override_styles/normal = SubResource("StyleBoxFlat_j3ijq")
+text = "Launch"

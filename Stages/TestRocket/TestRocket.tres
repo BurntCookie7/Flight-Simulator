@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Stage" format=3 uid="uid://bpjd5ujjoiq2y"]
+
+[ext_resource type="Script" uid="uid://b05pthm6kc124" path="res://Resources/Stage.gd" id="1_cmxvd"]
+[ext_resource type="Texture2D" uid="uid://b0oq0mk2qai4c" path="res://Stages/TestRocket/Sprites/Flame.png" id="1_d15l7"]
+
+[resource]
+script = ExtResource("1_cmxvd")
+name = &"Rocket"
+thrust = 1000.0
+flameSprite = ExtResource("1_d15l7")
+metadata/_custom_type_script = "uid://b05pthm6kc124"
