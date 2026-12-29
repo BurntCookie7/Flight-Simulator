@@ -3,6 +3,9 @@ extends Node
 var save_path = "user://SaveData"
 var launched: bool = false
 var player
+var goalAltitude: float = 20000.0
+var altitude: float = 0
+var shipConfig: ShipConfig = ShipConfig.new()
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

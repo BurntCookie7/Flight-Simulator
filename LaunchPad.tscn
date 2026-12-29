@@ -2,34 +2,70 @@
 
 [ext_resource type="Script" uid="uid://4qjufdpr17jk" path="res://LaunchPad.gd" id="1_dn5ow"]
 [ext_resource type="PackedScene" uid="uid://bek7ajvwkp0q0" path="res://Player/Player.tscn" id="2_jscsu"]
+[ext_resource type="Texture2D" uid="uid://dd6xwocqsne0d" path="res://Textures/Ground.png" id="3_tsq7x"]
+[ext_resource type="Texture2D" uid="uid://d3tywo0xhekl8" path="res://Textures/Clouds.png" id="4_6tq0a"]
+[ext_resource type="Script" uid="uid://c3t1n18tiy68f" path="res://Scripts/SkyColors.gd" id="5_6tq0a"]
 
-[sub_resource type="Gradient" id="Gradient_0brrh"]
-offsets = PackedFloat32Array(0, 0.3229572, 0.68093383, 0.99610895)
-colors = PackedColorArray(0.98304504, 0.12293101, 3.85046e-07, 1, 0.39379966, 0.99999994, 0.44694448, 1, 0, 0.82528114, 0.9143071, 1, 0.74687153, 0.40665698, 1, 1)
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_q3lat"]
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_mverh"]
-gradient = SubResource("Gradient_0brrh")
-fill_from = Vector2(0, 1)
+[sub_resource type="Gradient" id="Gradient_ag0ux"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_vwota"]
+gradient = SubResource("Gradient_ag0ux")
+fill_from = Vector2(1, 0)
 fill_to = Vector2(1, 1)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_tptdh"]
-size = Vector2(22451, 350)
+[sub_resource type="Gradient" id="Gradient_e4go4"]
+offsets = PackedFloat32Array(0.20817845, 0.4944238, 0.80669147)
+colors = PackedColorArray(0, 0.23333359, 1, 1, 0, 0.13866669, 0.64, 1, 0, 0, 0, 1)
+
+[sub_resource type="Gradient" id="Gradient_lhpae"]
+offsets = PackedFloat32Array(0, 0.54275095, 1)
+colors = PackedColorArray(0.42000002, 0.70033324, 1, 1, 0.19999999, 0.3466665, 1, 1, 0, 0.23529412, 1, 1)
 
 [node name="Node2D" type="Node2D" unique_id=24256804]
 script = ExtResource("1_dn5ow")
 player_scene = ExtResource("2_jscsu")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1559125349]
-position = Vector2(31, 1066)
-
-[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=520344427]
-position = Vector2(3.000487, 1991.5002)
-scale = Vector2(348.25, 62.796883)
-texture = SubResource("GradientTexture2D_mverh")
+position = Vector2(2996, 2216)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1132067531]
-position = Vector2(17.5, 157)
-shape = SubResource("RectangleShape2D_tptdh")
+position = Vector2(917, 8)
+shape = SubResource("WorldBoundaryShape2D_q3lat")
 
 [node name="PlayerSpawn" type="Node2D" parent="." unique_id=810352842]
-position = Vector2(941, 974)
+position = Vector2(3572, 2067)
+
+[node name="Clouds" type="Parallax2D" parent="." unique_id=857620514]
+repeat_size = Vector2(2048, 2048)
+repeat_times = 7
+
+[node name="Sprite2D" type="Sprite2D" parent="Clouds" unique_id=498909002]
+position = Vector2(1817, -3825)
+texture = ExtResource("4_6tq0a")
+centered = false
+
+[node name="Ground" type="Parallax2D" parent="." unique_id=949495267]
+repeat_size = Vector2(2048, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Ground" unique_id=1863170113]
+position = Vector2(1774, 2226)
+texture = ExtResource("3_tsq7x")
+centered = false
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=897545509]
+layer = -10
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=1892403106]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_vwota")
+expand_mode = 1
+script = ExtResource("5_6tq0a")
+topColors = SubResource("Gradient_e4go4")
+bottomColors = SubResource("Gradient_lhpae")

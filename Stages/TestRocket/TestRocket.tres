@@ -7,5 +7,7 @@
 script = ExtResource("1_cmxvd")
 name = &"Rocket"
 thrust = 1000.0
+fuel = 10.0
+fuelConsumptionSpeed = 1.0
 flameSprite = ExtResource("1_d15l7")
 metadata/_custom_type_script = "uid://b05pthm6kc124"

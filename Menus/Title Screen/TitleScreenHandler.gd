@@ -35,4 +35,4 @@ func _on_play_mouse_exited() -> void:
 
 
 func _on_play_pressed() -> void:
-	get_tree().change_scene_to_file("res://LaunchPad.tscn")
+	get_tree().change_scene_to_file("res://Menus/Ship Creation/ShipCreation.tscn")
