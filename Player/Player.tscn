@@ -96,6 +96,7 @@ theme_override_font_sizes/font_size = 64
 text = "Altitude: 0"
 
 [node name="StageFuel" type="ProgressBar" parent="CanvasLayer/Control" unique_id=1141884236]
+visible = false
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -110,3 +111,15 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_8g4oa")
 value = 50.0
 fill_mode = 3
 show_percentage = false
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control" unique_id=61548882]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = -5.0
+offset_right = 255.0
+offset_bottom = -5.0
+grow_vertical = 2
+theme_override_constants/separation = 100
+alignment = 2

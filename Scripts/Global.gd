@@ -5,7 +5,7 @@ var launched: bool = false
 var player
 var goalAltitude: float = 20000.0
 var altitude: float = 0
-var shipConfig: ShipConfig = ShipConfig.new()
+var shipConfig: ShipConfig = preload("res://ShipConfigs/Default.tres")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

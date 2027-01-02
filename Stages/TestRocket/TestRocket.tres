@@ -2,12 +2,16 @@
 
 [ext_resource type="Script" uid="uid://b05pthm6kc124" path="res://Resources/Stage.gd" id="1_cmxvd"]
 [ext_resource type="Texture2D" uid="uid://b0oq0mk2qai4c" path="res://Stages/TestRocket/Sprites/Flame.png" id="1_d15l7"]
+[ext_resource type="Texture2D" uid="uid://banly2uxej1xe" path="res://Stages/TestRocket/Sprites/TestRocketIcon.png" id="2_ayet3"]
+[ext_resource type="PackedScene" uid="uid://jsdo6oytm7g2" path="res://Stages/TestRocket/TestRocket.tscn" id="3_jqogf"]
 
 [resource]
 script = ExtResource("1_cmxvd")
-name = &"Rocket"
-thrust = 1000.0
+name = &"Test Rocket"
+icon = ExtResource("2_ayet3")
+thrust = 2000.0
 fuel = 10.0
 fuelConsumptionSpeed = 1.0
 flameSprite = ExtResource("1_d15l7")
+scene = ExtResource("3_jqogf")
 metadata/_custom_type_script = "uid://b05pthm6kc124"

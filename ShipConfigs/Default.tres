@@ -1,9 +1,13 @@
 [gd_resource type="Resource" script_class="ShipConfig" format=3 uid="uid://du5vac8j3bowg"]
 
 [ext_resource type="Script" uid="uid://dojxop4oqv48q" path="res://Resources/ShipConfig.gd" id="1_a2gq2"]
-[ext_resource type="PackedScene" uid="uid://jsdo6oytm7g2" path="res://Stages/TestRocket/Rocket.tscn" id="2_1p5qn"]
+[ext_resource type="Script" uid="uid://dttnacrsn328a" path="res://Resources/Boost.gd" id="1_q7017"]
+[ext_resource type="Resource" uid="uid://cxrvsoq1wehns" path="res://Boosts/Test Boost/TestBoost.tres" id="2_gjx7n"]
+[ext_resource type="Script" uid="uid://b05pthm6kc124" path="res://Resources/Stage.gd" id="2_u75lk"]
+[ext_resource type="Resource" uid="uid://bpjd5ujjoiq2y" path="res://Stages/TestRocket/TestRocket.tres" id="3_q7017"]
 
 [resource]
 script = ExtResource("1_a2gq2")
-stages = Array[PackedScene]([ExtResource("2_1p5qn"), ExtResource("2_1p5qn"), null, null])
+stages = Array[ExtResource("2_u75lk")]([ExtResource("3_q7017"), ExtResource("3_q7017"), null, null])
+boosts = Array[ExtResource("1_q7017")]([ExtResource("2_gjx7n"), null, null, null])
 metadata/_custom_type_script = "uid://dojxop4oqv48q"

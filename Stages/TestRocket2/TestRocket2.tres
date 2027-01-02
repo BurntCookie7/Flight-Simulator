@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Stage" format=3 uid="uid://cpjnnccvmw1ts"]
+
+[ext_resource type="Texture2D" uid="uid://boxlvg7n713x6" path="res://Stages/TestRocket2/Sprites/Flame.png" id="1_t11lk"]
+[ext_resource type="Texture2D" uid="uid://didm4ibpxip30" path="res://Stages/TestRocket2/Sprites/TestRocketIcon.png" id="2_u1d0d"]
+[ext_resource type="PackedScene" uid="uid://cjeugf4s7kh65" path="res://Stages/TestRocket2/TestRocket.tscn" id="3_dly0o"]
+[ext_resource type="Script" uid="uid://b05pthm6kc124" path="res://Resources/Stage.gd" id="4_usy6o"]
+
+[resource]
+script = ExtResource("4_usy6o")
+name = &"Test Rocket 2"
+icon = ExtResource("2_u1d0d")
+thrust = 2000.0
+fuel = 10.0
+fuelConsumptionSpeed = 1.0
+flameSprite = ExtResource("1_t11lk")
+scene = ExtResource("3_dly0o")
+metadata/_custom_type_script = "uid://b05pthm6kc124"

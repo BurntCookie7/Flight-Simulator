@@ -1,11 +1,25 @@
 extends CanvasLayer
 @onready var altitude: Label = $Control/Altitude
 @onready var stage_fuel: ProgressBar = $Control/StageFuel
+@onready var v_box_container: VBoxContainer = $Control/VBoxContainer
 
+var fuelDisplayScene: PackedScene = preload("res://UI/FuelDisplay.tscn")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	for boost in Global.shipConfig.boosts:
+		if is_instance_valid(boost):
+			var fuelDisplayInstance = fuelDisplayScene.instantiate()
+			fuelDisplayInstance.data = boost
+			v_box_container.add_child(fuelDisplayInstance)
+	var cStage = 0
+	for stage in Global.shipConfig.stages:
+		if is_instance_valid(stage):
+			var fuelDisplayInstance = fuelDisplayScene.instantiate()
+			fuelDisplayInstance.stage = cStage
+			fuelDisplayInstance.data = stage
+			v_box_container.add_child(fuelDisplayInstance)
+		cStage += 1
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Boost" format=3 uid="uid://bbu0x3qnggbxf"]
+
+[ext_resource type="Texture2D" uid="uid://b0oq0mk2qai4c" path="res://Stages/TestRocket/Sprites/Flame.png" id="1_j872a"]
+[ext_resource type="Texture2D" uid="uid://ddh6it2o48h2" path="res://Boosts/Test Boost2/Sprites/TestBoostIcon.png" id="2_qhwtd"]
+[ext_resource type="PackedScene" uid="uid://cd4qwj2qv3eve" path="res://Boosts/Test Boost2/TestBoost.tscn" id="3_uj8lk"]
+[ext_resource type="Script" uid="uid://dttnacrsn328a" path="res://Resources/Boost.gd" id="4_nr4yw"]
+
+[resource]
+script = ExtResource("4_nr4yw")
+name = &"Test Boost 2"
+icon = ExtResource("2_qhwtd")
+thrust = 500.0
+fuel = 5.0
+fuelConsumptionSpeed = 1.0
+flameSprite = ExtResource("1_j872a")
+scene = ExtResource("3_uj8lk")
+metadata/_custom_type_script = "uid://dttnacrsn328a"

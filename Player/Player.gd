@@ -5,8 +5,9 @@ extends CharacterBody2D
 
 var shipConfig = Global.shipConfig
 var currentStage: int = 0
+var currentBoost: int = 0
 var stageInstances: Array[Node2D] = [null, null, null, null]
-var boostInstances: Array[Node2D] = [null, null, null, null]
+var boostInstances: Array = [[], [], [], []]
 var turnSpeed: float = 0.1
 var topSpeed: float = 500
 var grip: float = 3.0 
@@ -16,17 +17,24 @@ var thrustLine: Line2D
 
 func _ready() -> void:
 	Global.player = self
-	shipConfig.stages[0] = preload("res://Stages/TestRocket/Rocket.tscn")
 	for index in shipConfig.stages.size():
-		var scene = shipConfig.stages[index]
-		if scene:
-			var stage_instance: Node2D = scene.instantiate()
+		if shipConfig.stages[index]:
+			var stage_instance: Node2D = shipConfig.stages[index].spawn()
 			stage_instance.name = stage_instance.data.name + str(index)
 			stageInstances[index] = stage_instance
 			stagePosition.add_child(stage_instance)
 			stage_instance.global_rotation = global_rotation
-			if index == 0 and stage_instance.has_method("initialize"):
-				stage_instance.initialize()
+	stageInstances[0].initialize()
+	for index in shipConfig.boosts.size():
+		if shipConfig.boosts[index]:
+			for pos in boostPositions:
+				var boost_instance: Node2D = shipConfig.boosts[index].spawn()
+				boost_instance.name = boost_instance.data.name + str(index)
+				boostInstances[index].append(boost_instance)
+				pos.add_child(boost_instance)
+				boost_instance.global_rotation = global_rotation
+	for boost in boostInstances[0]:
+		boost.initialize()
 	
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -43,26 +51,25 @@ func _physics_process(delta: float) -> void:
 		var stage = stageInstances[currentStage]
 		if not is_instance_valid(stage):
 			advanceStage()
-		elif stage.fuel <= 0:
-			var scaleTween = get_tree().create_tween()
-			scaleTween.tween_property(stage, "scale", Vector2(1.0, 0.0), 0.5)
-			advanceStage()
-			currentStage = clamp(currentStage, 0, stageInstances.size() - 1)
-		elif stage.isReady:
-			var nose = Vector2.UP.rotated(global_rotation)
-			if velocity.dot(nose) > 0:
-				velocity = velocity.rotated(velocity.angle_to(nose) * min(grip * delta, 1.0))
-			velocity += nose * stage.data.thrust * delta
-			stage.fuel -= delta * stage.data.fuelConsumptionSpeed
+	if currentBoost < boostInstances.size():
+		if boostInstances[currentBoost].all(func(b): return not is_instance_valid(b) or b.fuel <= 0):
+			advanceBoost()
 	velocity += get_gravity() * delta
 	velocity = velocity.limit_length(topSpeed)
 	move_and_slide()
-	print(velocity.length())
+	#print(velocity.length())
 	
 func advanceStage():
 	currentStage += 1
 	if currentStage >= stageInstances.size():
 		return
 	var next = stageInstances[currentStage]
+	if is_instance_valid(next) and next.has_method("initialize"):
+		next.initialize()
+func advanceBoost():
+	currentBoost += 1
+	if currentBoost >= boostInstances.size():
+		return
+	var next = boostInstances[currentBoost]
 	if is_instance_valid(next) and next.has_method("initialize"):
 		next.initialize()

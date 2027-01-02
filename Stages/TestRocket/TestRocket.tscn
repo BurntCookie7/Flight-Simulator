@@ -1,12 +1,10 @@
 [gd_scene format=3 uid="uid://jsdo6oytm7g2"]
 
-[ext_resource type="Texture2D" uid="uid://c2430hsnu7oxk" path="res://Stages/TestRocket/Sprites/TestRocket.png" id="1_hs788"]
-[ext_resource type="Script" uid="uid://cabo6hd1sth4v" path="res://Stages/TestRocket/RocketScript.gd" id="1_owbw6"]
-[ext_resource type="Resource" uid="uid://bpjd5ujjoiq2y" path="res://Stages/TestRocket/TestRocket.tres" id="2_ygbwq"]
+[ext_resource type="Script" uid="uid://cabo6hd1sth4v" path="res://Scripts/StageScript.gd" id="1_8wnx0"]
+[ext_resource type="Texture2D" uid="uid://c2430hsnu7oxk" path="res://Stages/TestRocket/Sprites/TestRocket.png" id="2_5hidf"]
 
 [node name="Node2D" type="StaticBody2D" unique_id=1567711631]
-script = ExtResource("1_owbw6")
-data = ExtResource("2_ygbwq")
+script = ExtResource("1_8wnx0")
 
 [node name="Flames" type="Node2D" parent="." unique_id=1697160031]
 position = Vector2(0, 18)
@@ -19,4 +17,4 @@ scale = Vector2(0.120821804, 0.120821804)
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1960726178]
 position = Vector2(3, 0)
 scale = Vector2(0.20117188, 0.20117188)
-texture = ExtResource("1_hs788")
+texture = ExtResource("2_5hidf")

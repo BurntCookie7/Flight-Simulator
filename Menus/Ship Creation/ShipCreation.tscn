@@ -2,6 +2,16 @@
 
 [ext_resource type="Script" uid="uid://b8wx2ac8ki574" path="res://Menus/Ship Creation/ShipCreationHandler.gd" id="1_j3ijq"]
 [ext_resource type="FontFile" uid="uid://diao0bfl05nb2" path="res://Fonts/dnk.ttf" id="2_f3w5r"]
+[ext_resource type="Script" uid="uid://qde8qirifqtu" path="res://Scripts/StageOptionButton.gd" id="3_em2lv"]
+[ext_resource type="FontFile" uid="uid://b8d31ya756n7a" path="res://Fonts/KGRedHands.ttf" id="4_seefh"]
+[ext_resource type="Script" uid="uid://bs3uapscflgie" path="res://Menus/Ship Creation/StageChoiceMenu.gd" id="5_51key"]
+[ext_resource type="Script" uid="uid://yuk8sqrm85hq" path="res://Scripts/BoostOptionButton.gd" id="5_ubhc5"]
+[ext_resource type="Script" uid="uid://dn7slo2pbneum" path="res://Menus/Ship Creation/StageChoiceButton.gd" id="7_w7whg"]
+[ext_resource type="Resource" uid="uid://bpjd5ujjoiq2y" path="res://Stages/TestRocket/TestRocket.tres" id="8_a43at"]
+[ext_resource type="Resource" uid="uid://cpjnnccvmw1ts" path="res://Stages/TestRocket2/TestRocket2.tres" id="9_im4yx"]
+[ext_resource type="Script" uid="uid://bwh0bgcjogett" path="res://Menus/Ship Creation/BoostChoiceButton.gd" id="10_im4yx"]
+[ext_resource type="Resource" uid="uid://cxrvsoq1wehns" path="res://Boosts/Test Boost/TestBoost.tres" id="11_vac5j"]
+[ext_resource type="Resource" uid="uid://bbu0x3qnggbxf" path="res://Boosts/Test Boost2/TestBoost2.tres" id="12_j3wr1"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mtnvo"]
 bg_color = Color(0.13319641, 0.13319641, 0.13319635, 1)
@@ -24,14 +34,38 @@ border_width_bottom = 15
 border_color = Color(0.13913131, 0.3246057, 2.4065375e-07, 1)
 corner_radius_top_left = 25
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_51key"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f3w5r"]
 bg_color = Color(0.791, 1, 0.78, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_em2lv"]
 bg_color = Color(0.791, 1, 0.78, 1)
 
-[node name="Node2D" type="Node2D" unique_id=134186576]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_seefh"]
+bg_color = Color(0.07, 0.07, 0.07, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.30692264, 0.30692273, 0.30692244, 1)
+
+[node name="Node2D" type="Node2D" unique_id=134186576 node_paths=PackedStringArray("stageTextures", "stageLabels", "boostTextures", "boostLabels")]
 script = ExtResource("1_j3ijq")
+stageTextures = [NodePath("CanvasLayer/Control/Panel/Stages/Stage1/Panel/TextureRect"), NodePath("CanvasLayer/Control/Panel/Stages/Stage2/Panel/TextureRect"), NodePath("CanvasLayer/Control/Panel/Stages/Stage3/Panel/TextureRect"), NodePath("CanvasLayer/Control/Panel/Stages/Stage4/Panel/TextureRect")]
+stageLabels = [NodePath("CanvasLayer/Control/Panel/Stages/Stage1/Label"), NodePath("CanvasLayer/Control/Panel/Stages/Stage2/Label"), NodePath("CanvasLayer/Control/Panel/Stages/Stage3/Label"), NodePath("CanvasLayer/Control/Panel/Stages/Stage4/Label")]
+boostTextures = [NodePath("CanvasLayer/Control/Panel/Boosts/Boost1/Panel/TextureRect"), NodePath("CanvasLayer/Control/Panel/Boosts/Boost2/Panel/TextureRect"), NodePath("CanvasLayer/Control/Panel/Boosts/Boost3/Panel/TextureRect"), NodePath("CanvasLayer/Control/Panel/Boosts/Boost4/Panel/TextureRect")]
+boostLabels = [NodePath("CanvasLayer/Control/Panel/Boosts/Boost1/Label"), NodePath("CanvasLayer/Control/Panel/Boosts/Boost2/Label"), NodePath("CanvasLayer/Control/Panel/Boosts/Boost3/Label"), NodePath("CanvasLayer/Control/Panel/Boosts/Boost4/Label")]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=859114138]
 
@@ -42,6 +76,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+metadata/_edit_use_anchors_ = true
 
 [node name="Panel" type="Panel" parent="CanvasLayer/Control" unique_id=1535812912]
 layout_mode = 1
@@ -51,6 +86,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_mtnvo")
+metadata/_edit_use_anchors_ = true
 
 [node name="Button" type="Button" parent="CanvasLayer/Control/Panel" unique_id=1475229862]
 layout_mode = 1
@@ -68,6 +104,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_j3ijq")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_j3ijq")
 theme_override_styles/hover = SubResource("StyleBoxFlat_ddoul")
 text = "Launch"
+metadata/_edit_use_anchors_ = true
 
 [node name="Stages" type="Control" parent="CanvasLayer/Control/Panel" unique_id=1476367797]
 layout_mode = 1
@@ -76,6 +113,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
 
 [node name="Label" type="Label" parent="CanvasLayer/Control/Panel/Stages" unique_id=1010819643]
 layout_mode = 0
@@ -83,9 +122,11 @@ offset_left = 49.0
 offset_top = 216.0
 offset_right = 288.0
 offset_bottom = 298.0
+mouse_filter = 1
 theme_override_fonts/font = ExtResource("2_f3w5r")
 theme_override_font_sizes/font_size = 70
 text = "Stages"
+metadata/_edit_use_anchors_ = true
 
 [node name="Stage1" type="Button" parent="CanvasLayer/Control/Panel/Stages" unique_id=1118428096]
 layout_mode = 1
@@ -97,6 +138,10 @@ offset_top = -761.0
 offset_right = 545.78046
 offset_bottom = -609.0
 grow_vertical = 0
+mouse_filter = 1
+theme_override_styles/normal = SubResource("StyleBoxFlat_51key")
+script = ExtResource("3_em2lv")
+metadata/_edit_use_anchors_ = true
 
 [node name="Panel" type="Panel" parent="CanvasLayer/Control/Panel/Stages/Stage1" unique_id=826277568]
 layout_mode = 1
@@ -104,7 +149,9 @@ anchors_preset = 9
 anchor_bottom = 1.0
 offset_right = 152.0
 grow_vertical = 2
+mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxFlat_f3w5r")
+metadata/_edit_use_anchors_ = true
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control/Panel/Stages/Stage1/Panel" unique_id=2052071699]
 layout_mode = 1
@@ -115,6 +162,21 @@ grow_horizontal = 2
 grow_vertical = 2
 expand_mode = 1
 stretch_mode = 5
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/Panel/Stages/Stage1" unique_id=1689185381]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -83.39023
+offset_top = 25.0
+offset_right = 232.60977
+offset_bottom = 70.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("4_seefh")
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
 
 [node name="Stage2" type="Button" parent="CanvasLayer/Control/Panel/Stages" unique_id=1816214514]
 layout_mode = 1
@@ -126,7 +188,10 @@ offset_top = -594.0
 offset_right = 545.78046
 offset_bottom = -442.0
 grow_vertical = 0
+mouse_filter = 1
 alignment = 2
+script = ExtResource("3_em2lv")
+metadata/_edit_use_anchors_ = true
 
 [node name="Panel" type="Panel" parent="CanvasLayer/Control/Panel/Stages/Stage2" unique_id=1629354075]
 layout_mode = 1
@@ -134,7 +199,9 @@ anchors_preset = 9
 anchor_bottom = 1.0
 offset_right = 152.0
 grow_vertical = 2
+mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxFlat_em2lv")
+metadata/_edit_use_anchors_ = true
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control/Panel/Stages/Stage2/Panel" unique_id=860738630]
 layout_mode = 1
@@ -145,6 +212,21 @@ grow_horizontal = 2
 grow_vertical = 2
 expand_mode = 1
 stretch_mode = 5
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/Panel/Stages/Stage2" unique_id=1934712312]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -83.39023
+offset_top = 25.0
+offset_right = 232.60977
+offset_bottom = 70.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("4_seefh")
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
 
 [node name="Stage3" type="Button" parent="CanvasLayer/Control/Panel/Stages" unique_id=1050857475]
 layout_mode = 1
@@ -156,6 +238,9 @@ offset_top = -425.0
 offset_right = 545.78046
 offset_bottom = -273.0
 grow_vertical = 0
+mouse_filter = 1
+script = ExtResource("3_em2lv")
+metadata/_edit_use_anchors_ = true
 
 [node name="Panel" type="Panel" parent="CanvasLayer/Control/Panel/Stages/Stage3" unique_id=1612486864]
 layout_mode = 1
@@ -163,7 +248,9 @@ anchors_preset = 9
 anchor_bottom = 1.0
 offset_right = 152.0
 grow_vertical = 2
+mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxFlat_em2lv")
+metadata/_edit_use_anchors_ = true
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control/Panel/Stages/Stage3/Panel" unique_id=1181541868]
 layout_mode = 1
@@ -174,6 +261,21 @@ grow_horizontal = 2
 grow_vertical = 2
 expand_mode = 1
 stretch_mode = 5
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/Panel/Stages/Stage3" unique_id=1160005590]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -83.39023
+offset_top = 25.0
+offset_right = 232.60977
+offset_bottom = 70.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("4_seefh")
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
 
 [node name="Stage4" type="Button" parent="CanvasLayer/Control/Panel/Stages" unique_id=554421046]
 layout_mode = 1
@@ -185,6 +287,9 @@ offset_top = -255.0
 offset_right = 545.78046
 offset_bottom = -103.0
 grow_vertical = 0
+mouse_filter = 1
+script = ExtResource("3_em2lv")
+metadata/_edit_use_anchors_ = true
 
 [node name="Panel" type="Panel" parent="CanvasLayer/Control/Panel/Stages/Stage4" unique_id=1682498062]
 layout_mode = 1
@@ -192,7 +297,9 @@ anchors_preset = 9
 anchor_bottom = 1.0
 offset_right = 152.0
 grow_vertical = 2
+mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxFlat_em2lv")
+metadata/_edit_use_anchors_ = true
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control/Panel/Stages/Stage4/Panel" unique_id=1784555102]
 layout_mode = 1
@@ -203,6 +310,21 @@ grow_horizontal = 2
 grow_vertical = 2
 expand_mode = 1
 stretch_mode = 5
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/Panel/Stages/Stage4" unique_id=927944382]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -83.39023
+offset_top = 25.0
+offset_right = 232.60977
+offset_bottom = 70.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("4_seefh")
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
 
 [node name="Boosts" type="Control" parent="CanvasLayer/Control/Panel" unique_id=1711985217]
 layout_mode = 1
@@ -211,6 +333,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
 
 [node name="Label" type="Label" parent="CanvasLayer/Control/Panel/Boosts" unique_id=1488453569]
 layout_mode = 0
@@ -218,6 +342,7 @@ offset_left = 594.0
 offset_top = 216.0
 offset_right = 840.0
 offset_bottom = 298.0
+mouse_filter = 1
 theme_override_fonts/font = ExtResource("2_f3w5r")
 theme_override_font_sizes/font_size = 70
 text = "Boosts"
@@ -232,6 +357,8 @@ offset_top = -761.0
 offset_right = 1090.7805
 offset_bottom = -609.0
 grow_vertical = 0
+mouse_filter = 1
+script = ExtResource("5_ubhc5")
 
 [node name="Panel" type="Panel" parent="CanvasLayer/Control/Panel/Boosts/Boost1" unique_id=1565460913]
 layout_mode = 1
@@ -239,6 +366,7 @@ anchors_preset = 9
 anchor_bottom = 1.0
 offset_right = 152.0
 grow_vertical = 2
+mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxFlat_em2lv")
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control/Panel/Boosts/Boost1/Panel" unique_id=1934244160]
@@ -251,6 +379,20 @@ grow_vertical = 2
 expand_mode = 1
 stretch_mode = 5
 
+[node name="Label" type="Label" parent="CanvasLayer/Control/Panel/Boosts/Boost1" unique_id=30549380]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -83.39023
+offset_top = 25.0
+offset_right = 232.60977
+offset_bottom = 70.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("4_seefh")
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+
 [node name="Boost2" type="Button" parent="CanvasLayer/Control/Panel/Boosts" unique_id=726045937]
 layout_mode = 1
 anchors_preset = 2
@@ -261,6 +403,8 @@ offset_top = -594.0
 offset_right = 1090.7805
 offset_bottom = -442.0
 grow_vertical = 0
+mouse_filter = 1
+script = ExtResource("5_ubhc5")
 
 [node name="Panel" type="Panel" parent="CanvasLayer/Control/Panel/Boosts/Boost2" unique_id=1363649620]
 layout_mode = 1
@@ -268,6 +412,7 @@ anchors_preset = 9
 anchor_bottom = 1.0
 offset_right = 152.0
 grow_vertical = 2
+mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxFlat_em2lv")
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control/Panel/Boosts/Boost2/Panel" unique_id=1997483685]
@@ -280,6 +425,20 @@ grow_vertical = 2
 expand_mode = 1
 stretch_mode = 5
 
+[node name="Label" type="Label" parent="CanvasLayer/Control/Panel/Boosts/Boost2" unique_id=1271451886]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -83.39023
+offset_top = 25.0
+offset_right = 232.60977
+offset_bottom = 70.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("4_seefh")
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+
 [node name="Boost3" type="Button" parent="CanvasLayer/Control/Panel/Boosts" unique_id=312752067]
 layout_mode = 1
 anchors_preset = 2
@@ -290,6 +449,8 @@ offset_top = -425.0
 offset_right = 1090.7805
 offset_bottom = -273.0
 grow_vertical = 0
+mouse_filter = 1
+script = ExtResource("5_ubhc5")
 
 [node name="Panel" type="Panel" parent="CanvasLayer/Control/Panel/Boosts/Boost3" unique_id=774645693]
 layout_mode = 1
@@ -297,6 +458,7 @@ anchors_preset = 9
 anchor_bottom = 1.0
 offset_right = 152.0
 grow_vertical = 2
+mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxFlat_em2lv")
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control/Panel/Boosts/Boost3/Panel" unique_id=1764653926]
@@ -309,6 +471,20 @@ grow_vertical = 2
 expand_mode = 1
 stretch_mode = 5
 
+[node name="Label" type="Label" parent="CanvasLayer/Control/Panel/Boosts/Boost3" unique_id=1884001341]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -83.39023
+offset_top = 25.0
+offset_right = 232.60977
+offset_bottom = 70.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("4_seefh")
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+
 [node name="Boost4" type="Button" parent="CanvasLayer/Control/Panel/Boosts" unique_id=632631711]
 layout_mode = 1
 anchors_preset = 2
@@ -319,6 +495,8 @@ offset_top = -255.0
 offset_right = 1090.7805
 offset_bottom = -103.0
 grow_vertical = 0
+mouse_filter = 1
+script = ExtResource("5_ubhc5")
 
 [node name="Panel" type="Panel" parent="CanvasLayer/Control/Panel/Boosts/Boost4" unique_id=1494370694]
 layout_mode = 1
@@ -326,6 +504,7 @@ anchors_preset = 9
 anchor_bottom = 1.0
 offset_right = 152.0
 grow_vertical = 2
+mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxFlat_em2lv")
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control/Panel/Boosts/Boost4/Panel" unique_id=92077603]
@@ -337,5 +516,273 @@ grow_horizontal = 2
 grow_vertical = 2
 expand_mode = 1
 stretch_mode = 5
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/Panel/Boosts/Boost4" unique_id=1369823987]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -83.39023
+offset_top = 25.0
+offset_right = 232.60977
+offset_bottom = 70.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("4_seefh")
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+
+[node name="StageMenu" type="Panel" parent="CanvasLayer/Control/Panel" unique_id=2086390267]
+visible = false
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 49.0
+offset_top = -221.0
+offset_right = 546.0
+offset_bottom = 437.0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_seefh")
+script = ExtResource("5_51key")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/Control/Panel/StageMenu" unique_id=457615558]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control/Panel/StageMenu/ScrollContainer" unique_id=1101781926]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 167
+
+[node name="Stage1" type="Control" parent="CanvasLayer/Control/Panel/StageMenu/ScrollContainer/VBoxContainer" unique_id=2111931789]
+layout_mode = 2
+
+[node name="Stage1" type="Button" parent="CanvasLayer/Control/Panel/StageMenu/ScrollContainer/VBoxContainer/Stage1" unique_id=1971055988]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 152.0
+grow_horizontal = 2
+size_flags_vertical = 6
+mouse_filter = 1
+theme_override_styles/normal = SubResource("StyleBoxFlat_51key")
+script = ExtResource("7_w7whg")
+data = ExtResource("8_a43at")
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Control/Panel/StageMenu/ScrollContainer/VBoxContainer/Stage1/Stage1" unique_id=1520777494]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 152.0
+grow_vertical = 2
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_f3w5r")
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control/Panel/StageMenu/ScrollContainer/VBoxContainer/Stage1/Stage1/Panel" unique_id=291378462]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/Panel/StageMenu/ScrollContainer/VBoxContainer/Stage1/Stage1" unique_id=1953570361]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -83.39023
+offset_top = 25.0
+offset_right = 232.60977
+offset_bottom = 70.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("4_seefh")
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+
+[node name="Stage2" type="Control" parent="CanvasLayer/Control/Panel/StageMenu/ScrollContainer/VBoxContainer" unique_id=1762400225]
+layout_mode = 2
+
+[node name="Stage1" type="Button" parent="CanvasLayer/Control/Panel/StageMenu/ScrollContainer/VBoxContainer/Stage2" unique_id=1205347680]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 152.0
+grow_horizontal = 2
+size_flags_vertical = 6
+mouse_filter = 1
+theme_override_styles/normal = SubResource("StyleBoxFlat_51key")
+script = ExtResource("7_w7whg")
+data = ExtResource("9_im4yx")
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Control/Panel/StageMenu/ScrollContainer/VBoxContainer/Stage2/Stage1" unique_id=1673347033]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 152.0
+grow_vertical = 2
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_f3w5r")
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control/Panel/StageMenu/ScrollContainer/VBoxContainer/Stage2/Stage1/Panel" unique_id=1709874660]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/Panel/StageMenu/ScrollContainer/VBoxContainer/Stage2/Stage1" unique_id=1327314137]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -83.39023
+offset_top = 25.0
+offset_right = 232.60977
+offset_bottom = 70.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("4_seefh")
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+
+[node name="BoostMenu" type="Panel" parent="CanvasLayer/Control/Panel" unique_id=1809580191]
+visible = false
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 594.0
+offset_top = -221.0
+offset_right = 1091.0
+offset_bottom = 437.0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_seefh")
+script = ExtResource("5_51key")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/Control/Panel/BoostMenu" unique_id=1517369997]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control/Panel/BoostMenu/ScrollContainer" unique_id=1671869346]
+layout_mode = 2
+
+[node name="Boost1" type="Control" parent="CanvasLayer/Control/Panel/BoostMenu/ScrollContainer/VBoxContainer" unique_id=1119976909]
+layout_mode = 2
+
+[node name="Boost1" type="Button" parent="CanvasLayer/Control/Panel/BoostMenu/ScrollContainer/VBoxContainer/Boost1" unique_id=1965257127]
+layout_mode = 0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 594.0
+offset_top = -801.0
+offset_right = 1090.7805
+offset_bottom = -649.0
+grow_vertical = 0
+mouse_filter = 1
+script = ExtResource("10_im4yx")
+data = ExtResource("11_vac5j")
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Control/Panel/BoostMenu/ScrollContainer/VBoxContainer/Boost1/Boost1" unique_id=789771086]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 152.0
+grow_vertical = 2
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_em2lv")
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control/Panel/BoostMenu/ScrollContainer/VBoxContainer/Boost1/Boost1/Panel" unique_id=1116074837]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/Panel/BoostMenu/ScrollContainer/VBoxContainer/Boost1/Boost1" unique_id=1637220894]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -83.39023
+offset_top = 25.0
+offset_right = 232.60977
+offset_bottom = 70.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("4_seefh")
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+
+[node name="Boost2" type="Control" parent="CanvasLayer/Control/Panel/BoostMenu/ScrollContainer/VBoxContainer" unique_id=813718546]
+layout_mode = 2
+
+[node name="Boost2" type="Button" parent="CanvasLayer/Control/Panel/BoostMenu/ScrollContainer/VBoxContainer/Boost2" unique_id=28444560]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+mouse_filter = 1
+script = ExtResource("10_im4yx")
+data = ExtResource("12_j3wr1")
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Control/Panel/BoostMenu/ScrollContainer/VBoxContainer/Boost2/Boost2" unique_id=1960834296]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 152.0
+grow_vertical = 2
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_em2lv")
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control/Panel/BoostMenu/ScrollContainer/VBoxContainer/Boost2/Boost2/Panel" unique_id=663823602]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/Panel/BoostMenu/ScrollContainer/VBoxContainer/Boost2/Boost2" unique_id=974358952]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -83.39023
+offset_top = 25.0
+offset_right = 232.60977
+offset_bottom = 70.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("4_seefh")
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
 
 [connection signal="pressed" from="CanvasLayer/Control/Panel/Button" to="." method="_on_button_pressed"]
