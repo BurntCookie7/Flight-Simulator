@@ -1,13 +1,13 @@
 extends Node2D
 @onready var flame: Sprite2D = $Flames/Sprite2D
 @onready var flamesPoint: Node2D = $Flames
-var fuel: float
+var fuel: float = 0
 var isReady: bool = false
 
 var data: Boost
 
 func _input(event: InputEvent) -> void:
-	if event.is_action("W"):
+	if event.is_action("W") and fuel > 0:
 		if event.is_pressed():
 			isReady = true
 			flame.show()
@@ -25,7 +25,6 @@ func _process(delta: float) -> void:
 	if isReady and fuel <= 0:
 		var scaleTween = get_tree().create_tween()
 		scaleTween.tween_property(self, "scale", Vector2(0.0, 1.0), 0.2)
-		Global.player.advanceBoost()
 		isReady = false
 
 func _physics_process(delta: float) -> void:

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Stage" format=3 uid="uid://2r2echq3dq1b"]
+
+[ext_resource type="Script" uid="uid://b05pthm6kc124" path="res://Resources/Stage.gd" id="1_ho6fu"]
+[ext_resource type="Texture2D" uid="uid://dq3ct0grj76e1" path="res://Stages/UFO/Sprites/Flames.png" id="1_vi6oh"]
+[ext_resource type="Texture2D" uid="uid://c5kgdlxunn0hx" path="res://Stages/UFO/Sprites/UFOIcon.png" id="2_vi6oh"]
+[ext_resource type="PackedScene" uid="uid://dm2pknkrnqrqv" path="res://Stages/UFO/UFO.tscn" id="3_gmoqj"]
+
+[resource]
+script = ExtResource("1_ho6fu")
+name = &"UFO"
+icon = ExtResource("2_vi6oh")
+thrust = 2500.0
+fuel = 15.0
+fuelConsumptionSpeed = 1.0
+flameSprite = ExtResource("1_vi6oh")
+scene = ExtResource("3_gmoqj")
+metadata/_custom_type_script = "uid://b05pthm6kc124"

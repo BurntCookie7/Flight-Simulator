@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dm2pknkrnqrqv"]
+
+[ext_resource type="Script" uid="uid://cabo6hd1sth4v" path="res://Scripts/StageScript.gd" id="1_j2f1n"]
+[ext_resource type="Texture2D" uid="uid://dq3ct0grj76e1" path="res://Stages/UFO/Sprites/Flames.png" id="2_jnq20"]
+[ext_resource type="Texture2D" uid="uid://c0uf64frbrenf" path="res://Stages/UFO/Sprites/UFO.png" id="3_5i3fp"]
+
+[node name="Node2D" type="StaticBody2D" unique_id=1567711631]
+script = ExtResource("1_j2f1n")
+
+[node name="Flames" type="Node2D" parent="." unique_id=1697160031]
+position = Vector2(0, 9)
+
+[node name="Sprite2D" type="Sprite2D" parent="Flames" unique_id=1095656332]
+position = Vector2(1.4999962, 1.5000076)
+scale = Vector2(0.23828128, 0.23828128)
+texture = ExtResource("2_jnq20")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1960726178]
+position = Vector2(0.125, 1.125)
+scale = Vector2(0.31152344, 0.31152344)
+texture = ExtResource("3_5i3fp")

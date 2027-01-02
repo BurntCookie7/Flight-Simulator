@@ -19,6 +19,7 @@ func _process(delta: float) -> void:
 	for label in stageLabels:
 		if is_instance_valid(Global.shipConfig.stages[index]):
 			label.text = Global.shipConfig.stages[index].name
+		label.get_parent().index = index
 		index += 1
 	index = 0
 	for icon in boostTextures:
@@ -29,6 +30,7 @@ func _process(delta: float) -> void:
 	for label in boostLabels:
 		if is_instance_valid(Global.shipConfig.boosts[index]):
 			label.text = Global.shipConfig.boosts[index].name
+		label.get_parent().index = index
 		index += 1
 
 

@@ -10,6 +10,8 @@
 [ext_resource type="Resource" uid="uid://bpjd5ujjoiq2y" path="res://Stages/TestRocket/TestRocket.tres" id="8_a43at"]
 [ext_resource type="Resource" uid="uid://cpjnnccvmw1ts" path="res://Stages/TestRocket2/TestRocket2.tres" id="9_im4yx"]
 [ext_resource type="Script" uid="uid://bwh0bgcjogett" path="res://Menus/Ship Creation/BoostChoiceButton.gd" id="10_im4yx"]
+[ext_resource type="Resource" uid="uid://2r2echq3dq1b" path="res://Stages/UFO/UFO.tres" id="10_lj783"]
+[ext_resource type="Resource" uid="uid://dg6nydsruyomd" path="res://Stages/Rocket/Rocket.tres" id="11_glvxr"]
 [ext_resource type="Resource" uid="uid://cxrvsoq1wehns" path="res://Boosts/Test Boost/TestBoost.tres" id="11_vac5j"]
 [ext_resource type="Resource" uid="uid://bbu0x3qnggbxf" path="res://Boosts/Test Boost2/TestBoost2.tres" id="12_j3wr1"]
 
@@ -663,6 +665,106 @@ theme_override_fonts/font = ExtResource("4_seefh")
 theme_override_font_sizes/font_size = 32
 horizontal_alignment = 1
 
+[node name="Stage3" type="Control" parent="CanvasLayer/Control/Panel/StageMenu/ScrollContainer/VBoxContainer" unique_id=690992458]
+layout_mode = 2
+
+[node name="Stage1" type="Button" parent="CanvasLayer/Control/Panel/StageMenu/ScrollContainer/VBoxContainer/Stage3" unique_id=1760839335]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 152.0
+grow_horizontal = 2
+size_flags_vertical = 6
+mouse_filter = 1
+theme_override_styles/normal = SubResource("StyleBoxFlat_51key")
+script = ExtResource("7_w7whg")
+data = ExtResource("10_lj783")
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Control/Panel/StageMenu/ScrollContainer/VBoxContainer/Stage3/Stage1" unique_id=1253236631]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 152.0
+grow_vertical = 2
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_f3w5r")
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control/Panel/StageMenu/ScrollContainer/VBoxContainer/Stage3/Stage1/Panel" unique_id=922073119]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/Panel/StageMenu/ScrollContainer/VBoxContainer/Stage3/Stage1" unique_id=1291509887]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -83.39023
+offset_top = 25.0
+offset_right = 232.60977
+offset_bottom = 70.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("4_seefh")
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+
+[node name="Stage4" type="Control" parent="CanvasLayer/Control/Panel/StageMenu/ScrollContainer/VBoxContainer" unique_id=1418702591]
+layout_mode = 2
+
+[node name="Stage1" type="Button" parent="CanvasLayer/Control/Panel/StageMenu/ScrollContainer/VBoxContainer/Stage4" unique_id=1569988382]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 152.0
+grow_horizontal = 2
+size_flags_vertical = 6
+mouse_filter = 1
+theme_override_styles/normal = SubResource("StyleBoxFlat_51key")
+script = ExtResource("7_w7whg")
+data = ExtResource("11_glvxr")
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Control/Panel/StageMenu/ScrollContainer/VBoxContainer/Stage4/Stage1" unique_id=787699335]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 152.0
+grow_vertical = 2
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_f3w5r")
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control/Panel/StageMenu/ScrollContainer/VBoxContainer/Stage4/Stage1/Panel" unique_id=178064472]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/Panel/StageMenu/ScrollContainer/VBoxContainer/Stage4/Stage1" unique_id=808934207]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -83.39023
+offset_top = 25.0
+offset_right = 232.60977
+offset_bottom = 70.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("4_seefh")
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+
 [node name="BoostMenu" type="Panel" parent="CanvasLayer/Control/Panel" unique_id=1809580191]
 visible = false
 layout_mode = 1
@@ -691,19 +793,18 @@ grow_vertical = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control/Panel/BoostMenu/ScrollContainer" unique_id=1671869346]
 layout_mode = 2
+theme_override_constants/separation = 167
 
 [node name="Boost1" type="Control" parent="CanvasLayer/Control/Panel/BoostMenu/ScrollContainer/VBoxContainer" unique_id=1119976909]
 layout_mode = 2
 
 [node name="Boost1" type="Button" parent="CanvasLayer/Control/Panel/BoostMenu/ScrollContainer/VBoxContainer/Boost1" unique_id=1965257127]
-layout_mode = 0
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 594.0
-offset_top = -801.0
-offset_right = 1090.7805
-offset_bottom = -649.0
-grow_vertical = 0
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_right = 487.0
+offset_bottom = 142.0
+grow_horizontal = 2
 mouse_filter = 1
 script = ExtResource("10_im4yx")
 data = ExtResource("11_vac5j")
@@ -741,18 +842,21 @@ theme_override_fonts/font = ExtResource("4_seefh")
 theme_override_font_sizes/font_size = 32
 horizontal_alignment = 1
 
-[node name="Boost2" type="Control" parent="CanvasLayer/Control/Panel/BoostMenu/ScrollContainer/VBoxContainer" unique_id=813718546]
+[node name="Boost2" type="Control" parent="CanvasLayer/Control/Panel/BoostMenu/ScrollContainer/VBoxContainer" unique_id=1498686508]
 layout_mode = 2
 
-[node name="Boost2" type="Button" parent="CanvasLayer/Control/Panel/BoostMenu/ScrollContainer/VBoxContainer/Boost2" unique_id=28444560]
-layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
+[node name="Boost1" type="Button" parent="CanvasLayer/Control/Panel/BoostMenu/ScrollContainer/VBoxContainer/Boost2" unique_id=1855563517]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_right = 487.0
+offset_bottom = 142.0
+grow_horizontal = 2
 mouse_filter = 1
 script = ExtResource("10_im4yx")
 data = ExtResource("12_j3wr1")
 
-[node name="Panel" type="Panel" parent="CanvasLayer/Control/Panel/BoostMenu/ScrollContainer/VBoxContainer/Boost2/Boost2" unique_id=1960834296]
+[node name="Panel" type="Panel" parent="CanvasLayer/Control/Panel/BoostMenu/ScrollContainer/VBoxContainer/Boost2/Boost1" unique_id=1800345729]
 layout_mode = 1
 anchors_preset = 9
 anchor_bottom = 1.0
@@ -761,7 +865,7 @@ grow_vertical = 2
 mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxFlat_em2lv")
 
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control/Panel/BoostMenu/ScrollContainer/VBoxContainer/Boost2/Boost2/Panel" unique_id=663823602]
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control/Panel/BoostMenu/ScrollContainer/VBoxContainer/Boost2/Boost1/Panel" unique_id=1161048233]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -771,7 +875,7 @@ grow_vertical = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Label" type="Label" parent="CanvasLayer/Control/Panel/BoostMenu/ScrollContainer/VBoxContainer/Boost2/Boost2" unique_id=974358952]
+[node name="Label" type="Label" parent="CanvasLayer/Control/Panel/BoostMenu/ScrollContainer/VBoxContainer/Boost2/Boost1" unique_id=2013789762]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5

@@ -7,11 +7,14 @@ var fuelDisplayScene: PackedScene = preload("res://UI/FuelDisplay.tscn")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	var cBoost = 0
 	for boost in Global.shipConfig.boosts:
 		if is_instance_valid(boost):
 			var fuelDisplayInstance = fuelDisplayScene.instantiate()
+			fuelDisplayInstance.stage = cBoost
 			fuelDisplayInstance.data = boost
 			v_box_container.add_child(fuelDisplayInstance)
+		cBoost += 1
 	var cStage = 0
 	for stage in Global.shipConfig.stages:
 		if is_instance_valid(stage):

@@ -17,5 +17,9 @@ func _process(delta: float) -> void:
 
 func _pressed() -> void:
 	stageMenu.changing.part = data
+	Global.shipConfig.boosts[stageMenu.changing.index] = data
+	var err := ResourceSaver.save(Global.shipConfig)
+	if err != OK:
+		push_error("Save failed: %s" % error_string(err))
 	stageMenu.changing.changing = false
 	stageMenu.hide()

@@ -9,6 +9,7 @@ extends Button
 func _ready() -> void:
 	title.text = data.name
 	iconTexture.texture = data.icon
+	
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -17,5 +18,9 @@ func _process(delta: float) -> void:
 
 func _pressed() -> void:
 	stageMenu.changing.part = data
+	Global.shipConfig.stages[stageMenu.changing.index] = data
+	var err := ResourceSaver.save(Global.shipConfig)
+	if err != OK:
+		push_error("Save failed: %s" % error_string(err))
 	stageMenu.changing.changing = false
 	stageMenu.hide()

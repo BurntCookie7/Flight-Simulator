@@ -70,6 +70,6 @@ func advanceBoost():
 	currentBoost += 1
 	if currentBoost >= boostInstances.size():
 		return
-	var next = boostInstances[currentBoost]
-	if is_instance_valid(next) and next.has_method("initialize"):
-		next.initialize()
+	for boost in boostInstances[currentBoost]:
+		if is_instance_valid(boost):
+			boost.initialize()

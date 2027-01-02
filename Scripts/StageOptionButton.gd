@@ -5,6 +5,7 @@ extends Button
 @onready var iconTexture: TextureRect = self.find_child("TextureRect")
 
 var part: Stage
+var index: int
 @export var changing: bool
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

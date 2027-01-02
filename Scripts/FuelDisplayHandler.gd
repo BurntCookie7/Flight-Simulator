@@ -22,11 +22,9 @@ func _process(delta: float) -> void:
 				progress_bar.max_value = stages[currentStage].data.fuel
 				progress_bar.value = stages[currentStage].fuel
 	elif data is Boost:
-		var i = Global.player.currentBoost
+		var currentBoost = Global.player.currentBoost
 		var boosts = Global.player.boostInstances
-		if i < boosts.size():
-			for boost in boosts[i]:
-				if is_instance_valid(boost):
-					progress_bar.max_value = boost.data.fuel
-					progress_bar.value = boost.fuel
-					break
+		if stage == currentBoost:
+			if currentBoost < boosts.size() and is_instance_valid(boosts[currentBoost][0]):
+				progress_bar.max_value = boosts[currentBoost][0].data.fuel
+				progress_bar.value = boosts[currentBoost][0].fuel
