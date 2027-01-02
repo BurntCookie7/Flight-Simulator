@@ -5,6 +5,7 @@
 A game made for the Hack club Terra event, reach space as fast as you can!
 I would like to greatly thank the creators of Learn to Fly 3 for inspiration.
 I made this game because I wanted to try making a different experience than all of my other projects!
+I used the beloved Godot game engine to make this, I hope you can enjoy it!
 
 # Features
 - Build your rocket
